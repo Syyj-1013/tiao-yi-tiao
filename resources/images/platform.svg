@@ -1,0 +1,20 @@
+<svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- 平台主体 -->
+  <rect x="10" y="15" width="180" height="20" rx="10" ry="10" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+  
+  <!-- 平台顶部高光 -->
+  <rect x="15" y="18" width="170" height="6" rx="8" ry="3" fill="#66BB6A" opacity="0.8"/>
+  
+  <!-- 平台底部阴影 -->
+  <rect x="15" y="28" width="170" height="4" rx="8" ry="2" fill="#2E7D32" opacity="0.6"/>
+  
+  <!-- 平台装饰点 -->
+  <circle cx="30" cy="25" r="2" fill="#81C784"/>
+  <circle cx="50" cy="25" r="2" fill="#81C784"/>
+  <circle cx="70" cy="25" r="2" fill="#81C784"/>
+  <circle cx="90" cy="25" r="2" fill="#81C784"/>
+  <circle cx="110" cy="25" r="2" fill="#81C784"/>
+  <circle cx="130" cy="25" r="2" fill="#81C784"/>
+  <circle cx="150" cy="25" r="2" fill="#81C784"/>
+  <circle cx="170" cy="25" r="2" fill="#81C784"/>
+</svg>

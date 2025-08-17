@@ -1,0 +1,46 @@
+<svg width="400" height="600" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 天空渐变背景 -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#98D8E8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B0E0E6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="600" fill="url(#skyGradient)"/>
+  
+  <!-- 云朵 -->
+  <g opacity="0.8">
+    <!-- 云朵1 -->
+    <ellipse cx="80" cy="100" rx="25" ry="15" fill="#FFF"/>
+    <ellipse cx="100" cy="95" rx="30" ry="18" fill="#FFF"/>
+    <ellipse cx="120" cy="100" rx="25" ry="15" fill="#FFF"/>
+    
+    <!-- 云朵2 -->
+    <ellipse cx="280" cy="150" rx="20" ry="12" fill="#FFF"/>
+    <ellipse cx="295" cy="145" rx="25" ry="15" fill="#FFF"/>
+    <ellipse cx="310" cy="150" rx="20" ry="12" fill="#FFF"/>
+    
+    <!-- 云朵3 -->
+    <ellipse cx="150" cy="200" rx="30" ry="18" fill="#FFF"/>
+    <ellipse cx="175" cy="195" rx="35" ry="20" fill="#FFF"/>
+    <ellipse cx="200" cy="200" rx="30" ry="18" fill="#FFF"/>
+    
+    <!-- 云朵4 -->
+    <ellipse cx="50" cy="300" rx="22" ry="13" fill="#FFF"/>
+    <ellipse cx="70" cy="295" rx="28" ry="16" fill="#FFF"/>
+    <ellipse cx="90" cy="300" rx="22" ry="13" fill="#FFF"/>
+    
+    <!-- 云朵5 -->
+    <ellipse cx="320" cy="350" rx="25" ry="15" fill="#FFF"/>
+    <ellipse cx="340" cy="345" rx="30" ry="18" fill="#FFF"/>
+    <ellipse cx="360" cy="350" rx="25" ry="15" fill="#FFF"/>
+  </g>
+  
+  <!-- 远山轮廓 -->
+  <g opacity="0.3">
+    <path d="M 0 400 Q 100 350 200 380 Q 300 360 400 390 L 400 600 L 0 600 Z" fill="#4682B4"/>
+    <path d="M 0 450 Q 150 400 250 430 Q 350 410 400 440 L 400 600 L 0 600 Z" fill="#5F9EA0"/>
+  </g>
+</svg>

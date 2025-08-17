@@ -1,0 +1,47 @@
+<svg width="60" height="80" xmlns="http://www.w3.org/2000/svg">
+  <!-- 袋鼠身体 -->
+  <ellipse cx="30" cy="50" rx="18" ry="22" fill="#FF8C42" stroke="#D2691E" stroke-width="2"/>
+  
+  <!-- 袋鼠头部 -->
+  <circle cx="30" cy="25" r="14" fill="#FF8C42" stroke="#D2691E" stroke-width="2"/>
+  
+  <!-- 袋鼠耳朵 -->
+  <ellipse cx="23" cy="16" rx="3" ry="7" fill="#FF8C42" stroke="#D2691E" stroke-width="1"/>
+  <ellipse cx="37" cy="16" rx="3" ry="7" fill="#FF8C42" stroke="#D2691E" stroke-width="1"/>
+  <ellipse cx="23" cy="18" rx="1.5" ry="4" fill="#FFB366"/>
+  <ellipse cx="37" cy="18" rx="1.5" ry="4" fill="#FFB366"/>
+  
+  <!-- 袋鼠眼睛 -->
+  <circle cx="26" cy="22" r="2.5" fill="#FFF"/>
+  <circle cx="34" cy="22" r="2.5" fill="#FFF"/>
+  <circle cx="26" cy="22" r="1.5" fill="#000"/>
+  <circle cx="34" cy="22" r="1.5" fill="#000"/>
+  <circle cx="26.5" cy="21.5" r="0.5" fill="#FFF"/>
+  <circle cx="34.5" cy="21.5" r="0.5" fill="#FFF"/>
+  
+  <!-- 袋鼠鼻子和嘴巴 -->
+  <ellipse cx="30" cy="28" rx="1.5" ry="1" fill="#000"/>
+  <path d="M 28 30 Q 30 32 32 30" stroke="#000" stroke-width="1" fill="none"/>
+  
+  <!-- 袋鼠肚子 -->
+  <ellipse cx="30" cy="52" rx="12" ry="16" fill="#FFB366"/>
+  
+  <!-- 袋鼠前腿 -->
+  <ellipse cx="20" cy="45" rx="3" ry="10" fill="#FF8C42" stroke="#D2691E" stroke-width="1"/>
+  <ellipse cx="40" cy="45" rx="3" ry="10" fill="#FF8C42" stroke="#D2691E" stroke-width="1"/>
+  <circle cx="20" cy="53" r="2" fill="#D2691E"/>
+  <circle cx="40" cy="53" r="2" fill="#D2691E"/>
+  
+  <!-- 袋鼠后腿（更强壮） -->
+  <ellipse cx="18" cy="65" rx="6" ry="12" fill="#FF8C42" stroke="#D2691E" stroke-width="2"/>
+  <ellipse cx="42" cy="65" rx="6" ry="12" fill="#FF8C42" stroke="#D2691E" stroke-width="2"/>
+  <ellipse cx="18" cy="75" rx="8" ry="4" fill="#D2691E"/>
+  <ellipse cx="42" cy="75" rx="8" ry="4" fill="#D2691E"/>
+  
+  <!-- 袋鼠尾巴 -->
+  <ellipse cx="48" cy="55" rx="4" ry="18" fill="#FF8C42" stroke="#D2691E" stroke-width="2" transform="rotate(25 48 55)"/>
+  
+  <!-- 动感线条 -->
+  <path d="M 10 20 Q 15 25 10 30" stroke="#FFD700" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M 50 25 Q 55 30 50 35" stroke="#FFD700" stroke-width="2" fill="none" opacity="0.7"/>
+</svg>

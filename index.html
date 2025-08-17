@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦘 袋鼠跳跳 - Kangaroo Jump</title>
+    <meta name="description" content="一款有趣的袋鼠跳跃小游戏，挑战你的反应能力和技巧！">
+    <meta name="keywords" content="袋鼠跳跳,小游戏,跳跃游戏,休闲游戏,HTML5游戏">
+    <meta name="author" content="商业野鸡">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shangyeyaji.com/">
+    <meta property="og:title" content="🦘 袋鼠跳跳 - Kangaroo Jump">
+    <meta property="og:description" content="一款有趣的袋鼠跳跃小游戏，挑战你的反应能力和技巧！">
+    <meta property="og:image" content="https://shangyeyaji.com/resources/images/kangaroo.svg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://shangyeyaji.com/">
+    <meta property="twitter:title" content="🦘 袋鼠跳跳 - Kangaroo Jump">
+    <meta property="twitter:description" content="一款有趣的袋鼠跳跃小游戏，挑战你的反应能力和技巧！">
+    <meta property="twitter:image" content="https://shangyeyaji.com/resources/images/kangaroo.svg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        
+        #gameContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        #gameCanvas {
+            border: 2px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #87CEEB;
+            max-width: 100vw;
+            max-height: 100vh;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            z-index: 1000;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .game-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 16px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .game-info, .controls {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div class="loading" id="loading">🦘 游戏加载中...</div>
+        
+        <div class="game-info">
+            <div>🦘 袋鼠跳跳</div>
+            <div id="score">分数: 0</div>
+            <div id="bestScore">最高分: 0</div>
+        </div>
+        
+        <div class="controls">
+            <div>🎮 长按屏幕蓄力，松开跳跃</div>
+            <div>🏆 落在平台上得分，平台越小分数越高</div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+    </div>
+    
+    <script>
+        // Web环境适配
+        window.GameGlobal = {
+            canvas: null,
+            ctx: null,
+            screenWidth: 0,
+            screenHeight: 0,
+            pixelRatio: window.devicePixelRatio || 1
+        };
+        
+        // 模拟微信小游戏API
+        window.wx = {
+            getSystemInfoSync: () => ({
+                screenWidth: window.innerWidth,
+                screenHeight: window.innerHeight,
+                pixelRatio: window.devicePixelRatio || 1
+            }),
+            
+            createCanvas: () => {
+                return document.getElementById('gameCanvas');
+            },
+            
+            createInnerAudioContext: () => {
+                const audio = new Audio();
+                return {
+                    src: '',
+                    loop: false,
+                    autoplay: false,
+                    volume: 1,
+                    currentTime: 0,
+                    play: function() {
+                        if (this.src) {
+                            audio.src = this.src;
+                            audio.loop = this.loop;
+                            audio.volume = this.volume;
+                            audio.currentTime = this.currentTime;
+                            return audio.play().catch(e => console.log('Audio play failed:', e));
+                        }
+                    },
+                    pause: function() {
+                        audio.pause();
+                    },
+                    stop: function() {
+                        audio.pause();
+                        audio.currentTime = 0;
+                    }
+                };
+            },
+            
+            onTouchStart: (callback) => {
+                const canvas = document.getElementById('gameCanvas');
+                const handleStart = (e) => {
+                    e.preventDefault();
+                    const rect = canvas.getBoundingClientRect();
+                    const touches = e.touches || [e];
+                    const touch = touches[0];
+                    callback({
+                        touches: [{
+                            clientX: touch.clientX - rect.left,
+                            clientY: touch.clientY - rect.top
+                        }]
+                    });
+                };
+                canvas.addEventListener('touchstart', handleStart);
+                canvas.addEventListener('mousedown', handleStart);
+            },
+            
+            onTouchEnd: (callback) => {
+                const canvas = document.getElementById('gameCanvas');
+                const handleEnd = (e) => {
+                    e.preventDefault();
+                    callback({ changedTouches: [] });
+                };
+                canvas.addEventListener('touchend', handleEnd);
+                canvas.addEventListener('mouseup', handleEnd);
+            },
+            
+            vibrateShort: (options) => {
+                if (navigator.vibrate) {
+                    navigator.vibrate(50);
+                }
+            },
+            
+            getSystemInfoSync: () => {
+                return {
+                    screenWidth: window.innerWidth,
+                    screenHeight: window.innerHeight
+                };
+            },
+            
+            createCanvas: () => {
+                return document.getElementById('gameCanvas');
+            },
+             
+            createImage: () => {
+                return new Image();
+            }
+        };
+        
+        // 初始化游戏
+        function initGame() {
+            const canvas = document.getElementById('gameCanvas');
+            const container = document.getElementById('gameContainer');
+            
+            // 设置Canvas尺寸
+            const maxWidth = Math.min(window.innerWidth - 40, 800);
+            const maxHeight = Math.min(window.innerHeight - 40, 600);
+            
+            canvas.width = maxWidth;
+            canvas.height = maxHeight;
+            canvas.style.width = maxWidth + 'px';
+            canvas.style.height = maxHeight + 'px';
+            
+            GameGlobal.canvas = canvas;
+            GameGlobal.ctx = canvas.getContext('2d');
+            GameGlobal.screenWidth = maxWidth;
+            GameGlobal.screenHeight = maxHeight;
+            
+            // 隐藏加载提示
+            document.getElementById('loading').style.display = 'none';
+            
+            // 加载游戏主文件
+            try {
+                // 动态加载主游戏模块
+                import('./js/main.js').then(({ default: Main }) => {
+                    // 创建游戏主实例
+                    GameGlobal.Main = new Main();
+                    // 启动游戏
+                    GameGlobal.Main.start();
+                    console.log('🦘 袋鼠跳跳游戏启动成功！');
+                }).catch(error => {
+                    console.error('游戏加载失败:', error);
+                    document.getElementById('loading').innerHTML = '❌ 游戏加载失败，请刷新页面重试';
+                    document.getElementById('loading').style.display = 'block';
+                });
+            } catch (error) {
+                console.error('游戏初始化失败:', error);
+                document.getElementById('loading').innerHTML = '❌ 游戏初始化失败，请刷新页面重试';
+                document.getElementById('loading').style.display = 'block';
+            }
+        }
+        
+        // 响应式处理
+        function handleResize() {
+            const canvas = document.getElementById('gameCanvas');
+            if (canvas && GameGlobal.canvas) {
+                const maxWidth = Math.min(window.innerWidth - 40, 800);
+                const maxHeight = Math.min(window.innerHeight - 40, 600);
+                
+                canvas.width = maxWidth;
+                canvas.height = maxHeight;
+                canvas.style.width = maxWidth + 'px';
+                canvas.style.height = maxHeight + 'px';
+                
+                GameGlobal.screenWidth = maxWidth;
+                GameGlobal.screenHeight = maxHeight;
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', initGame);
+        window.addEventListener('resize', handleResize);
+        
+        // 防止页面滚动
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        
+        // 防止右键菜单
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
